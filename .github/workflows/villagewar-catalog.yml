@@ -1,0 +1,87 @@
+name: Publish VillageWar catalog
+on:
+  push:
+    branches: [main]
+    paths:
+      - VillageWar/manifest.json
+      - VillageWar/villagewar-mods.txt
+      - VillageWar/mods/**
+      - .github/workflows/villagewar-catalog.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: villagewar-catalog
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Validate pack files and pin download URLs
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, urllib.parse, zipfile
+
+          pack = pathlib.Path('VillageWar')
+          settings = json.loads((pack / 'manifest.json').read_text(encoding='utf-8-sig'))
+          version = re.fullmatch(r'4\.1\.6-ugli-F12-r([0-9]+)', settings['version'])
+          if not version or int(version[1]) < 18:
+              raise SystemExit('VillageWar revision must be r18 or newer.')
+          if settings['loader'] != 'neoforge-21.1.268' or settings['minecraft'] != '1.21.1':
+              raise SystemExit('Changing Minecraft or NeoForge requires a launcher release.')
+          base = 'https://raw.githubusercontent.com/Xikka2332/KanishevoCraft/' + os.environ['GITHUB_SHA'] + '/VillageWar/mods/'
+          rows = []
+          names = set()
+          for line in (pack / 'villagewar-mods.txt').read_text(encoding='utf-8-sig').splitlines():
+              if not line.strip():
+                  continue
+              pack_id, name, url, digest = line.split('|')
+              if pack_id != 'VillageWar' or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.+ ()-]*\.jar', name, re.I) or name.lower() in names:
+                  raise SystemExit('Invalid or duplicate mod: ' + name)
+              names.add(name.lower())
+              jar = pack / 'mods' / name
+              if jar.is_file():
+                  if jar.is_symlink() or not zipfile.is_zipfile(jar):
+                      raise SystemExit('Invalid JAR: ' + name)
+                  with jar.open('rb') as stream:
+                      digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+                  url = base + urllib.parse.quote(name)
+              elif url != 'villagewar-configured' and not url.startswith('https://'):
+                  raise SystemExit('Missing JAR: ' + name)
+              if not re.fullmatch(r'[a-fA-F0-9]{64}', digest):
+                  raise SystemExit('Invalid SHA-256: ' + name)
+              rows.append('|'.join((pack_id, name, url, digest)))
+          if 'dolina-4.1.6-ugli.jar' not in names or not (pack / 'mods/dolina-4.1.6-ugli.jar').is_file():
+              raise SystemExit('Missing Dolina JAR.')
+          pathlib.Path(os.environ['RUNNER_TEMP'], 'villagewar-catalog').write_text(
+              'VillageWar|' + version[1] + '\n' + '\n'.join(rows) + '\n', encoding='utf-8')
+          PY
+      - name: Sign VillageWar catalog
+        env:
+          SIGNING_KEY: ${{ secrets.VILLAGEWAR_CATALOG_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$(mktemp)"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$SIGNING_KEY" > "$key"
+          unset SIGNING_KEY
+          catalog="$RUNNER_TEMP/villagewar-catalog"
+          openssl dgst -sha256 -sign "$key" -out "$catalog.sig" "$catalog"
+          { openssl base64 -A -in "$catalog"; printf '|'; openssl base64 -A -in "$catalog.sig"; printf '\n'; } > VillageWar/launcher-catalog.signed
+      - name: Publish signed catalog
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- VillageWar/launcher-catalog.signed
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish signed VillageWar catalog'
+          git push origin HEAD:main
