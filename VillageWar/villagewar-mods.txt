@@ -22,7 +22,7 @@ VillageWar|create_colony_logistics-1.3.3.jar|https://mediafilez.forgecdn.net/fil
 VillageWar|CreativeCore_NEOFORGE_v2.13.58_mc1.21.1.jar|https://mediafilez.forgecdn.net/files/10218/629/CreativeCore_NEOFORGE_v2.13.58_mc1.21.1.jar|86735c7895658d6cdfb39495551fcea2255e620618af4a1fe04d8f2383d55d2e
 VillageWar|curios-neoforge-9.6.1-1.21.1.jar|https://mediafilez.forgecdn.net/files/9806/453/curios-neoforge-9.6.1-1.21.1.jar|84188457b9ef22e74113f1856fca7ffeb1195445627bfdf976f2e3006f0f3f5b
 VillageWar|deeperdarker-neoforge-1.21.1-1.4.1.jar|https://mediafilez.forgecdn.net/files/8201/775/deeperdarker-neoforge-1.21.1-1.4.1.jar|eee3f51222b0bcc714def002ff089ac9e131d3cae4575b542fd0a7dd101fe0af
-VillageWar|dolina-4.1.6-ugli.jar|villagewar-content|0628213165b3688f70500ea29a48d6d3ce81e2356909d58177aca176470f6858
+VillageWar|dolina-4.1.6-ugli.jar|villagewar-content|bae523e5081daba8411cd04183a54aab8837ab62f74d433f18800ebf5ab21bcd
 VillageWar|domum-ornamentum-1.0.231-main.jar|https://mediafilez.forgecdn.net/files/7789/217/domum-ornamentum-1.0.231-main.jar|04c0c902bdbcbd48e38bee5a323907ae0b7b7db4ff4a3e4da7c45334b65610a1
 VillageWar|dummmmmmy-1.21-2.1.2-neoforge.jar|https://mediafilez.forgecdn.net/files/8903/254/dummmmmmy-1.21-2.1.2-neoforge.jar|eaece070b290e8399d97dfd01f8e4c0d8da5772efe50d97c99343e35b116cb67
 VillageWar|DungeonCrawl-NeoForge-1.21-2.3.17.jar|https://mediafilez.forgecdn.net/files/7887/320/DungeonCrawl-NeoForge-1.21-2.3.17.jar|853cd59208f17c25188a419b48d1a9fed3acebf676bb1ddd026fa4e7fb56dad4
@@ -90,3 +90,4 @@ VillageWar|YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar|https://mediafilez.forg
 VillageWar|YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar|https://mediafilez.forgecdn.net/files/5924/482/YungsBetterJungleTemples-1.21.1-NeoForge-3.1.2.jar|a0d57b78c7a1891796f342b1f09c214bc27bedf0a3a894f029dfdb2db9f813d0
 VillageWar|YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar|https://mediafilez.forgecdn.net/files/6606/621/YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar|5450a64a7036237f449496837e08f3e5b3aa1d7974a10df43944172def75d8ff
 VillageWar|YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar|https://mediafilez.forgecdn.net/files/5924/487/YungsBetterOceanMonuments-1.21.1-NeoForge-4.1.2.jar|cdcf8fe0e08c75261048d43c6ed4898972d23e096dd04a2524c136f06416ab02
+VillageWar|durabilityviewer-1.1.2-neoforge-1.21.1.jar|https://mediafilez.forgecdn.net/files/7773/81/durabilityviewer-1.1.2-neoforge-1.21.1.jar|fdaea24cfecfde57079a217824604715e54e787b6beaf64d74d46735cf415270

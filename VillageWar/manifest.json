@@ -1,14 +1,14 @@
 {
   "pack": "VillageWar",
-  "version": "4.1.6-ugli-F12-r19",
+  "version": "4.1.6-ugli-F12-r23",
   "minecraft": "1.21.1",
   "loader": "neoforge-21.1.268",
   "catalog": "villagewar-mods.txt",
-  "modCount": 92,
+  "modCount": 93,
   "content": {
     "id": "villagewar-content",
     "path": "mods/dolina-4.1.6-ugli.jar",
-    "sha256": "0628213165b3688f70500ea29a48d6d3ce81e2356909d58177aca176470f6858",
-    "size": 10957930
+    "sha256": "bae523e5081daba8411cd04183a54aab8837ab62f74d433f18800ebf5ab21bcd",
+    "size": 11103857
   }
 }
